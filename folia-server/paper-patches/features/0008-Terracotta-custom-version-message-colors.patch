@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ruineko <tphuc6861@gmail.com>
+Date: Sat, 28 Nov 2026 00:16:58 +0700
+Subject: [PATCH] Terracotta: custom version message colors
+
+
+diff --git a/src/main/java/com/destroystokyo/paper/PaperVersionFetcher.java b/src/main/java/com/destroystokyo/paper/PaperVersionFetcher.java
+index 30815c8970b1f1c88a3c7bb5fd36efd915f1687d..195923fa793e57c4f9ee2bb0598c4020b5543793 100644
+--- a/src/main/java/com/destroystokyo/paper/PaperVersionFetcher.java
++++ b/src/main/java/com/destroystokyo/paper/PaperVersionFetcher.java
+@@ -123,7 +123,7 @@ public class PaperVersionFetcher implements VersionFetcher {
+ 
+         return switch (distance) {
+             case DISTANCE_ERROR -> text("Error obtaining version information", NamedTextColor.YELLOW);
+-            case 0 -> text("You are running the latest version", NamedTextColor.GREEN);
++            case 0 -> text("You are running the latest version", NamedTextColor.AQUA);
+             case DISTANCE_UNKNOWN -> text("Unknown version", NamedTextColor.YELLOW);
+             default -> text("You are " + distance + " version(s) behind", NamedTextColor.YELLOW)
+                 .append(Component.newline())
+diff --git a/src/main/java/io/papermc/paper/command/PaperVersionCommand.java b/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
+index 5f17c295e2158b93ed6f77012c0ac5507ac88284..f15747e2b395e04074cba2d1d6b1d25f9d0f84a7 100644
+--- a/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
++++ b/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
+@@ -165,13 +165,13 @@ public class PaperVersionCommand {
+     private CompletableFuture<ComputedVersion> fetchVersionMessage() {
+        return CompletableFuture.supplyAsync(() -> {
+            final Component message = Component.textOfChildren(
+-               Component.text(Bukkit.getVersionMessage(), NamedTextColor.WHITE),
++               Component.text(Bukkit.getVersionMessage(), NamedTextColor.GREEN),
+                Component.newline(),
+                this.versionFetcher.getVersionMessage()
+            );
+ 
+            return new ComputedVersion(
+-               message.hoverEvent(Component.translatable("chat.copy.click", NamedTextColor.WHITE))
++               message.hoverEvent(Component.translatable("chat.copy.click", NamedTextColor.YELLOW))
+                    .clickEvent(ClickEvent.copyToClipboard(PlainTextComponentSerializer.plainText().serialize(message))),
+                System.currentTimeMillis()
+            );
+diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
+index 25fb3d3fd8626ae6a5f24b2ff334e0100b629e9a..d746434d844c62dbd5ca3debb5f13c2965a77686 100644
+--- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
++++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
+@@ -45,6 +45,8 @@ import java.util.logging.Level;
+ import java.util.logging.Logger;
+ import java.util.stream.Collectors;
+ import javax.imageio.ImageIO;
++
++import net.kyori.adventure.text.format.TextColor;
+ import net.md_5.bungee.api.chat.BaseComponent;
+ import net.minecraft.Optionull;
+ import net.minecraft.advancements.AdvancementHolder;

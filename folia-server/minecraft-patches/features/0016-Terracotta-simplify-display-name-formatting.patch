@@ -1,0 +1,60 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ruineko <tphuc6861@gmail.com>
+Date: Sat, 28 Nov 2026 00:17:09 +0700
+Subject: [PATCH] Terracotta: simplify display name formatting
+
+
+diff --git a/net/minecraft/advancements/AdvancementType.java b/net/minecraft/advancements/AdvancementType.java
+index 9a43b7b57601a5d13fb85bf84fd93988af79577a..1725538f8125c6f84b3209fcbf113826ed363c04 100644
+--- a/net/minecraft/advancements/AdvancementType.java
++++ b/net/minecraft/advancements/AdvancementType.java
+@@ -6,11 +6,13 @@ import java.util.function.IntFunction;
+ import net.minecraft.ChatFormatting;
+ import net.minecraft.network.chat.Component;
+ import net.minecraft.network.chat.MutableComponent;
++import net.minecraft.network.chat.TextColor;
+ import net.minecraft.network.codec.ByteBufCodecs;
+ import net.minecraft.network.codec.StreamCodec;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.util.ByIdMap;
+ import net.minecraft.util.StringRepresentable;
++import org.bukkit.Bukkit;
+ 
+ public enum AdvancementType implements StringRepresentable {
+     TASK(0, "task", ChatFormatting.GREEN),
+diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
+index aeebbdeb8530b572871eb211d06e262b0dc901e1..520731c9433cadb9953bb72c717c814fcf71c9d3 100644
+--- a/net/minecraft/world/entity/Entity.java
++++ b/net/minecraft/world/entity/Entity.java
+@@ -152,6 +152,7 @@ import net.minecraft.world.scores.ScoreHolder;
+ import net.minecraft.world.scores.Scoreboard;
+ import net.minecraft.world.scores.Team;
+ import net.minecraft.world.waypoints.WaypointTransmitter;
++import org.bukkit.Bukkit;
+ import org.jetbrains.annotations.Contract;
+ import org.joml.Quaternionf;
+ import org.jspecify.annotations.Nullable;
+@@ -5428,8 +5429,7 @@ public abstract class Entity
+ 
+     @Override
+     public Component getDisplayName() {
+-        return PlayerTeam.formatNameForTeam(this.getTeam(), this.getName())
+-            .withStyle(s -> s.withHoverEvent(this.createHoverEvent()).withInsertion(this.getStringUUID()));
++        return PlayerTeam.formatNameForTeam(this.getTeam(), this.getName());
+     }
+ 
+     public void setCustomName(final @Nullable Component name) {
+diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
+index 325ab14130d838be8bd96f272b689162feb3af28..21ad010622149c715f8cb1f9a175732828e6bf79 100644
+--- a/net/minecraft/world/entity/player/Player.java
++++ b/net/minecraft/world/entity/player/Player.java
+@@ -1876,8 +1876,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+ 
+     @Override
+     public Component getDisplayName() {
+-        MutableComponent result = PlayerTeam.formatNameForTeam(this.getTeam(), this.getName());
+-        return this.decorateDisplayNameComponent(result);
++        return PlayerTeam.formatNameForTeam(this.getTeam(), this.getName());
+     }
+ 
+     private MutableComponent decorateDisplayNameComponent(final MutableComponent nameComponent) {
